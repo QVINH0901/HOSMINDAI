@@ -1,0 +1,17 @@
+[
+  {
+    "image": "synthetic-1.png",
+    "line1": "P<UTOERIKSSON<<ANNA<MARIA<<<<<<<<<<<<<<<<<<<",
+    "line2": "L898902C36UTO7408122F32041531234567890123454"
+  },
+  {
+    "image": "synthetic-2.png",
+    "line1": "P<UTOSAMPLE<<BLUE<<<<<<<<<<<<<<<<<<<<<<<<<<<",
+    "line2": "G123456786UTO9903078M31020201234567890123454"
+  },
+  {
+    "image": "synthetic-3.png",
+    "line1": "P<UTOEXAMPLE<<TEST<<<<<<<<<<<<<<<<<<<<<<<<<<",
+    "line2": "T600012349UTO8009010F33060131234567890123456"
+  }
+]

@@ -1,0 +1,1 @@
+run_id,sample_id,readable,exact_raw,checks_pass,full_name_correct,passport_number_correct,birth_date_correct,sex_correct,nationality_correct,expiry_date_correct,all_correct,latency_ms,human_correction_fields

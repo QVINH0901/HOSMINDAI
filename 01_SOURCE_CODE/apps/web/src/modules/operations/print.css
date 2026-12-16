@@ -1,0 +1,80 @@
+@page {
+  margin: 4mm;
+}
+@page sheet {
+  size: A4;
+  margin: 16mm;
+}
+body {
+  margin: 0 auto;
+  font:
+    12pt/1.45 Arial,
+    sans-serif;
+  color: #000;
+  overflow-wrap: anywhere;
+}
+.roll {
+  width: 72mm;
+  max-width: 100%;
+  font-size: 10pt;
+}
+.sheet {
+  page: sheet;
+}
+header,
+footer {
+  text-align: center;
+}
+header {
+  border-bottom: 1px dashed;
+  padding-bottom: 2mm;
+}
+footer {
+  margin-top: 4mm;
+  border-top: 1px dashed;
+  break-inside: avoid;
+}
+h1,
+h2,
+p {
+  margin: 1.5mm 0;
+}
+h1 {
+  font-size: 1.3em;
+}
+h2,
+strong {
+  font-size: 1.1em;
+}
+.billLines > div,
+.sign {
+  display: flex;
+  gap: 3mm;
+  justify-content: space-between;
+  break-inside: avoid;
+}
+.billLines > div {
+  padding: 2mm 0;
+  border-bottom: 1px solid #ccc;
+}
+small {
+  display: block;
+}
+.billLines b {
+  white-space: nowrap;
+}
+.sign {
+  margin: 4mm 0 18mm;
+}
+@media print {
+  body {
+    background: white;
+  }
+  h1,
+  h2 {
+    break-after: avoid;
+  }
+  p {
+    break-inside: avoid;
+  }
+}

@@ -1,0 +1,1237 @@
+/* Shared counter workspace */
+.appShell {
+  background: #f6f8fa;
+  --muted: #607169;
+  --line: #dde5e4;
+}
+.appShell .workspace {
+  padding: 24px 30px 50px;
+  max-width: 1640px;
+  min-width: 0;
+}
+.appShell .sideNav {
+  padding: 0 13px;
+  overflow: hidden;
+}
+.appShell .sidebarLogo {
+  min-height: 64px;
+  padding: 0 10px;
+  border-bottom: 1px solid var(--line);
+}
+.appShell .sideLinks {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  overflow-y: auto;
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 0 0 15px;
+  scrollbar-width: thin;
+}
+.appShell .sideLinks > * {
+  flex-shrink: 0;
+}
+.appShell .sideLinks button {
+  height: auto;
+  min-height: 41px;
+  padding: 9px 10px;
+  gap: 10px;
+  font-size: 13px;
+  color: #435750;
+  font-weight: 550;
+  border-radius: 6px;
+}
+.sideLinks button > svg {
+  flex-shrink: 0;
+}
+.appShell .navGroupTitle {
+  padding: 22px 10px 8px;
+  font-size: 11px;
+  color: #6f8079;
+}
+.appShell .sideLinks button.active {
+  color: #056747;
+  background: #e2f4ec;
+  font-weight: 680;
+}
+.appShell .sideLinks button.active[aria-current] {
+  background: #096f54;
+  color: white;
+}
+.appShell .sideLinks button.active[aria-current] svg {
+  color: inherit;
+}
+.sideLinks .subLinks {
+  padding: 3px 0 3px 17px;
+  margin: 3px 0 4px 18px;
+  border-left: 1px solid #d7e3dd;
+}
+.appShell .sideLinks .subLinks button {
+  min-height: 36px;
+  padding: 8px;
+  font-size: 12.5px;
+}
+.appShell .sideLinks .subLinks button.active[aria-current] {
+  background: #e7f3ee;
+  color: #05674a;
+}
+.appShell .sidebarBottom {
+  margin: 0;
+  padding: 0 8px;
+  flex-shrink: 0;
+  min-height: 68px;
+}
+.sidebarBottom .avatar {
+  color: #155e4e;
+  background: #d9f2e9;
+}
+.sidebarBottom .userText b,
+.crumb b {
+  font-size: 13px;
+}
+.sidebarBottom .userText small,
+.crumb {
+  font-size: 12px;
+}
+.appShell .topbar {
+  padding: 0 24px;
+  height: 64px;
+  gap: 8px;
+}
+.topbarLeft,
+.topbar .crumb {
+  min-width: 0;
+}
+.topbar .crumb b,
+.topbar .crumb span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.topbar .crumb b {
+  max-width: 260px;
+}
+.topbar .crumb span {
+  color: #63756d;
+}
+.topbarRight {
+  flex-shrink: 0;
+  gap: 7px;
+}
+.topbar .roleSwitch {
+  height: 38px;
+  width: 146px;
+  font-size: 13px;
+  border: 1px solid #d5e1dc;
+  color: #1e4036;
+  background: #fff;
+  border-radius: 6px;
+  padding: 0 10px;
+  cursor: pointer;
+}
+.topbar .statusPill {
+  font-size: 11.5px;
+  background: #ecf6f1;
+  border: 0;
+  color: #12634d;
+}
+.alertBell {
+  position: relative;
+  margin-right: 6px;
+}
+.alertBell b {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: #bb413c;
+  color: white;
+  padding: 0 4px;
+  border-radius: 8px;
+  font-size: 10px;
+  pointer-events: none;
+}
+.appShell .pageHeading {
+  align-items: center;
+}
+.appShell .pageHeading h1,
+.deskHead h1 {
+  margin: 0;
+  font-size: 24px;
+  line-height: 1.3;
+  font-weight: 710;
+  color: #152d27;
+}
+.deskMap h2,
+.workspace > .opStack h2,
+.settingsLayout h2,
+.opHelp h2 {
+  font-size: 17px;
+  font-weight: 670;
+  line-height: 1.35;
+}
+.appShell .button {
+  font-size: 13px;
+}
+.appShell .button.small {
+  font-size: 12px;
+}
+.appShell .button svg {
+  flex-shrink: 0;
+}
+@media (min-width: 781px) {
+  .compact .sideNav {
+    width: 72px;
+    padding: 0 11px;
+  }
+  .compact .mainPanel {
+    margin-left: 72px;
+  }
+  .compact
+    .sideNav
+    :is(
+      .brand b,
+      .navGroupTitle,
+      .subLinks,
+      .sideLinks span,
+      .sideLinks em,
+      .sideLinks button[aria-expanded] svg:last-child,
+      .sidebarBottom .userText,
+      .sidebarBottom .avatar
+    ) {
+    display: none;
+  }
+  .compact .sidebarLogo,
+  .compact .sidebarBottom,
+  .compact .sideLinks button {
+    justify-content: center;
+    padding-inline: 0;
+  }
+  .compact .sideLinks {
+    padding-top: 15px;
+  }
+  .compact .sideLinks button {
+    min-height: 45px;
+  }
+  .compact .sideLinks button svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+/* The board uses the same colour and symbol for each room and its filter. */
+.deskHead,
+.deskButtons,
+.deskHead p,
+.tileHead,
+.tileHead span,
+.tileFoot,
+.deskFloor h3,
+.deskBooking,
+.opPair,
+.opPager,
+.opPending,
+.opFoot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.deskHead {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+.deskHead p {
+  color: #5f716c;
+  font-size: 12.5px;
+  margin-top: 5px;
+}
+.deskButtons {
+  margin-left: auto;
+}
+.deskButtons .iconBtn {
+  background: white;
+  border-color: var(--line);
+  width: 42px;
+  flex-basis: 42px;
+  height: 42px;
+}
+.deskMap .free {
+  --tone: #06785a;
+  --wash: #e6f7f0;
+  --edge: #c7e5d8;
+  --stripe: #36aa83;
+}
+.deskMap .in {
+  --tone: #2358a9;
+  --wash: #e4eeff;
+  --edge: #c5d9f6;
+  --stripe: #4c83d7;
+}
+.deskMap .arrival {
+  --tone: #965305;
+  --wash: #fff1d7;
+  --edge: #f2dbad;
+  --stripe: #e6a531;
+}
+.deskMap .locked {
+  --tone: #656a75;
+  --wash: #eceef2;
+  --edge: #d5d9de;
+  --stripe: #888f9a;
+}
+.stateBar {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-block: 1px solid var(--line);
+  background: #fff;
+  margin-bottom: 22px;
+}
+.stateBar button {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  min-height: 84px;
+  padding: 12px 20px;
+  text-align: left;
+}
+.stateBar button + button {
+  border-left: 1px solid var(--line);
+}
+.stateBar button > span {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: var(--wash);
+  color: var(--tone);
+  border-radius: 8px;
+}
+.stateBar small {
+  display: block;
+  font-size: 12px;
+  font-weight: 560;
+  color: #51635d;
+}
+.stateBar strong {
+  display: block;
+  line-height: 1.2;
+  font-size: 23px;
+  margin-top: 2px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.stateBar button:is(:hover, [aria-pressed="true"]) {
+  background: var(--wash);
+}
+.stateBar button[aria-pressed="true"] {
+  box-shadow: inset 0 -3px var(--tone);
+}
+.mapTools h2,
+.bookingBoard h2 {
+  margin-right: auto;
+  align-self: center;
+}
+.deskFloor {
+  margin-top: 18px;
+}
+.deskFloor h3 {
+  margin: 0 0 9px;
+  font-size: 14px;
+  font-weight: 680;
+  color: #2a423b;
+}
+.deskFloor h3 small {
+  color: #64736c;
+  font-size: 11.5px;
+  font-weight: 500;
+}
+.deskRooms {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.deskRooms .roomTile {
+  align-items: stretch;
+  justify-content: flex-start;
+  min-height: 112px;
+  padding: 12px 13px;
+  gap: 6px;
+  background: #fff;
+  border: 1px solid var(--edge);
+  border-left: 4px solid var(--stripe);
+  border-radius: 7px;
+  color: #152d27;
+  transition:
+    box-shadow 0.15s,
+    border-color 0.15s;
+}
+.deskRooms .roomTile.in {
+  background: #f2f7ff;
+}
+.deskRooms .roomTile.arrival {
+  background: #fffbf1;
+}
+.deskRooms .roomTile.locked {
+  background: #eceff2;
+  opacity: 1;
+}
+.deskRooms .roomTile:hover {
+  border-color: var(--stripe);
+  box-shadow: 0 3px 10px #18342a0c;
+  transform: none;
+}
+.deskRooms .roomTile:disabled {
+  transform: none;
+  cursor: default;
+}
+.tileHead {
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.tileHead strong {
+  font-size: 21px;
+  font-weight: 710;
+  line-height: 1.2;
+  max-width: 100%;
+}
+.tileHead span {
+  flex-shrink: 0;
+  align-self: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 660;
+  color: var(--tone);
+  background: var(--wash);
+  padding: 3px 6px;
+  border-radius: 5px;
+}
+.tileName {
+  font-size: 13px;
+  font-weight: 610;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-height: 20px;
+}
+.roomTile.free .tileName,
+.roomTile.locked .tileName {
+  font-weight: 500;
+  color: #61716c;
+}
+.tileFoot {
+  font-size: 11.5px;
+  color: #526761;
+  margin-top: auto;
+  gap: 6px;
+  font-variant-numeric: tabular-nums;
+}
+.tileFoot svg {
+  flex-shrink: 0;
+}
+.tileFoot svg[aria-label] {
+  margin-left: auto;
+  color: #ad5a0c;
+}
+.bookingBoard {
+  margin-block: 28px;
+}
+.deskBooking {
+  width: 100%;
+  padding: 13px 16px;
+  gap: 15px;
+  min-height: 65px;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  font-size: 13px;
+}
+.deskBooking:hover {
+  background: #edf6f1;
+}
+.deskBooking strong {
+  color: var(--green-dark);
+  width: 72px;
+  overflow-wrap: anywhere;
+  flex-shrink: 0;
+}
+.deskBooking > div {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.deskBooking small,
+.opPair small,
+.billLines small {
+  display: block;
+  font-size: 12px;
+  color: #596d66;
+  margin-top: 3px;
+}
+.deskBooking > span:not(.badge) {
+  color: #566b61;
+  margin-right: 12px;
+}
+.deskBooking > .badge {
+  justify-content: center;
+  min-width: 90px;
+}
+.quickGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+.quickGrid .button {
+  justify-content: flex-start;
+  padding: 9px 10px;
+  text-align: left;
+  min-height: 50px;
+}
+.quickGrid svg {
+  color: var(--green);
+}
+
+/* Forms and operational ledgers */
+.opStack,
+.opForm {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.opStack h3,
+.opForm h3 {
+  font-size: 16px;
+  line-height: 1.35;
+  font-weight: 680;
+}
+.opStack > p,
+.opForm p {
+  line-height: 1.55;
+  font-size: 13px;
+}
+.opStack > small {
+  color: #52675d;
+  font-size: 12px;
+}
+.opTools {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+  min-width: 0;
+}
+.opTools:empty {
+  display: none;
+}
+.opStack > .opTools {
+  margin-bottom: 0;
+}
+.opTools > .button.primary:last-child {
+  margin-left: auto;
+}
+.opForm {
+  max-width: 740px;
+}
+.opForm fieldset {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: end;
+  min-width: 0;
+}
+.opForm fieldset > * {
+  min-width: 0;
+}
+.opForm > button {
+  align-self: flex-start;
+}
+.opTools label,
+.opForm label {
+  font-size: 12.5px;
+  color: #334e44;
+  font-weight: 620;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  max-width: 100%;
+}
+.opForm :is(input, select, textarea),
+.opTools :is(input, select) {
+  display: block;
+  min-width: 0;
+  width: 100%;
+  height: 42px;
+  padding: 7px 11px;
+  border: 1px solid #d4ded9;
+  border-radius: 6px;
+  color: #182f27;
+  font-size: 13px;
+  font-weight: 480;
+  background: white;
+  box-sizing: border-box;
+  line-height: 1.35;
+}
+.opForm textarea {
+  height: auto;
+  resize: vertical;
+  min-height: 84px;
+}
+.opTools select {
+  min-width: 140px;
+  max-width: 100%;
+}
+.opForm input[readonly] {
+  background: #edf1ef;
+  color: #5f7169;
+}
+.opForm label.opFlag,
+.opTools label.opFlag {
+  flex-direction: row;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  min-height: 42px;
+}
+.opFlag input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  accent-color: var(--green);
+}
+.opTools .opSearch {
+  position: relative;
+  flex: 0 1 270px;
+}
+.opSearch svg {
+  position: absolute;
+  top: 13px;
+  left: 12px;
+  color: #65756e;
+}
+.opSearch input {
+  padding-left: 37px;
+}
+.opTools input::placeholder {
+  color: #6a7a74;
+}
+.opFoot {
+  justify-content: flex-end;
+  border-top: 1px solid var(--line);
+  padding-top: 15px;
+}
+.opPair {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  row-gap: 7px;
+}
+.opPending {
+  min-height: 95px;
+  justify-content: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+.opTable {
+  max-width: 100%;
+  min-width: 0;
+  width: 100%;
+  overflow-x: auto;
+  border-block: 1px solid var(--line);
+  margin-bottom: 15px;
+}
+.opTable table {
+  border-collapse: collapse;
+  width: 100%;
+  background: #fff;
+  font-size: 13px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+.opTable th,
+.opTable td {
+  text-align: left;
+  padding: 13px 14px;
+  vertical-align: middle;
+}
+.opTable th {
+  background: #edf2f1;
+  color: #455b52;
+  font-weight: 660;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.opTable td {
+  border-top: 1px solid #e8edeb;
+  overflow-wrap: break-word;
+}
+.opTable td > div {
+  max-width: 370px;
+  min-width: min-content;
+}
+.opTable td:first-child {
+  font-weight: 590;
+}
+.opTable tbody tr:hover {
+  background: #f8fbfa;
+}
+.opTable .badge,
+.deskBooking .badge {
+  font-size: 11.5px;
+  white-space: normal;
+}
+.opTable .button {
+  white-space: nowrap;
+}
+.opPager {
+  justify-content: flex-end;
+  font-size: 12px;
+}
+.opTable summary,
+.opHelp summary {
+  cursor: pointer;
+  color: var(--green-dark);
+  font-weight: 620;
+}
+.opTable code {
+  display: block;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+  max-width: 270px;
+}
+.opStats {
+  display: flex;
+  flex-wrap: wrap;
+  background: white;
+  border-block: 1px solid var(--line);
+  margin: 0 0 16px;
+  gap: 1px;
+}
+.opStats > div {
+  flex: 1 1 155px;
+  min-width: 0;
+  padding: 14px 16px;
+  border-left: 3px solid #84c5a9;
+}
+.opStats > div:nth-child(2) {
+  border-color: #88b5e4;
+}
+.opStats > div:nth-child(3) {
+  border-color: #f0bf75;
+}
+.opStats small,
+.opStats strong {
+  display: block;
+}
+.opStats small {
+  font-size: 12px;
+  color: #53675f;
+  font-weight: 500;
+}
+.opStats strong {
+  margin-top: 6px;
+  font-size: 19px;
+  line-height: 1.2;
+  font-weight: 680;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.opStack > .opStats {
+  margin: 0;
+}
+.modalBody .opStats > div {
+  padding: 10px;
+  flex-basis: 130px;
+}
+.modalBody .opStats strong {
+  font-size: 15px;
+}
+.billLines > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 13px;
+  border-bottom: 1px dashed #d4deda;
+  line-height: 1.5;
+  padding-block: 10px;
+}
+.billLines b {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.revenueChart {
+  display: grid;
+  gap: 18px;
+  padding: 14px 0 22px;
+}
+.revenueTrack {
+  width: 100%;
+  margin-top: 9px;
+  background: #e0e8e6;
+  height: 15px;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.revenueTrack > div {
+  height: 100%;
+}
+.settingsLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(250px, 320px);
+  gap: 32px;
+  align-items: start;
+}
+.previewSlip {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  border: 1px dashed #c5cfca;
+  background: white;
+  text-align: center;
+  padding: 22px 15px;
+  overflow-wrap: anywhere;
+}
+.printFrame {
+  position: fixed;
+  left: -10000px;
+  top: 0;
+  border: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+.opHelp {
+  max-width: 860px;
+}
+.opHelp details {
+  padding: 19px 4px;
+  border-bottom: 1px solid var(--line);
+}
+.opHelp p {
+  margin-top: 12px;
+  line-height: 1.75;
+  color: #405a50;
+}
+.appShell .note {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.note.green {
+  background: var(--green-soft);
+  color: var(--green-dark);
+}
+.appShell .empty {
+  color: #65766f;
+  font-size: 13px;
+}
+.appShell .toast {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+.modalContent > header h2 {
+  overflow-wrap: anywhere;
+}
+@media (min-width: 781px) and (max-width: 1200px) {
+  .appShell .workspace {
+    padding: 20px;
+  }
+  .appShell .topbar {
+    padding: 0 16px;
+  }
+  .appShell .sideLinks button {
+    font-size: 12px;
+    gap: 7px;
+    padding-inline: 8px;
+  }
+  .appShell .sideNav {
+    padding-inline: 10px;
+  }
+  .deskRooms {
+    gap: 9px;
+    grid-template-columns: repeat(auto-fit, minmax(min(148px, 100%), 1fr));
+  }
+  .deskRooms .roomTile {
+    padding: 11px 9px;
+  }
+  .stateBar button {
+    gap: 10px;
+    padding: 10px 12px;
+  }
+  .deskHead h1 {
+    font-size: 22px;
+  }
+  .stateBar button > span {
+    width: 32px;
+    height: 32px;
+  }
+  .settingsLayout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .previewSlip {
+    max-width: 340px;
+  }
+}
+@media (max-width: 980px) {
+  .topbar .crumb > span,
+  .topbar .crumb > svg {
+    display: none;
+  }
+  .topbar .crumb b {
+    max-width: 150px;
+  }
+  .deskButtons .button {
+    padding-inline: 10px;
+    font-size: 12px;
+  }
+  .mapTools h2 {
+    flex-basis: 100%;
+  }
+  .mapTools .opSearch {
+    flex: 1 1 180px;
+  }
+  .deskBooking > span:not(.badge) {
+    display: none;
+  }
+}
+@media (max-width: 780px) {
+  .appShell .topbar {
+    height: 58px;
+    padding: 0 12px;
+  }
+  .topbar .collapseControl,
+  .topbar .crumb {
+    display: none;
+  }
+  .appShell .topbarLeft,
+  .appShell .topbarRight {
+    gap: 4px;
+  }
+  .appShell .iconBtn {
+    width: 42px;
+    height: 42px;
+    flex-basis: 42px;
+  }
+  .topbar .roleSwitch {
+    width: 136px;
+    height: 42px;
+    font-size: 14px;
+  }
+  .topbarRight > .button {
+    display: inline-flex;
+    min-height: 42px;
+  }
+  .appShell .mobileNav {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .appShell .mobileNav button small {
+    font-size: 11px;
+  }
+  .appShell .workspace {
+    padding: 18px 14px 30px;
+  }
+  .appShell .sideLinks button,
+  .appShell .sideLinks .subLinks button {
+    min-height: 44px;
+    font-size: 14px;
+  }
+  .appShell:has(.sideNav.open) .mainPanel {
+    pointer-events: none;
+  }
+  .appShell .pageHeading h1,
+  .deskHead h1 {
+    font-size: 21px;
+  }
+  .pageHeading .todayDate {
+    display: none;
+  }
+  .deskHead {
+    gap: 13px;
+    margin-bottom: 15px;
+  }
+  .deskHead p {
+    font-size: 12px;
+    margin-top: 3px;
+  }
+  .appShell .button {
+    min-height: 44px;
+    line-height: 1.4;
+  }
+  .deskRooms {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px;
+  }
+  .deskRooms .roomTile {
+    padding: 10px 9px;
+    gap: 6px;
+    min-height: 103px;
+  }
+  .stateBar {
+    margin-bottom: 20px;
+  }
+  .stateBar button {
+    padding: 10px;
+    gap: 8px;
+    min-height: 68px;
+  }
+  .stateBar button > span {
+    width: 31px;
+    height: 31px;
+  }
+  .stateBar strong {
+    font-size: 20px;
+  }
+  .tileHead strong {
+    font-size: 19px;
+  }
+  .tileName {
+    font-size: 13px;
+  }
+  .tileFoot {
+    gap: 4px;
+    font-size: 11px;
+  }
+  .deskFloor {
+    margin-top: 15px;
+  }
+  .deskMap h2 {
+    font-size: 16px;
+  }
+  .deskBooking {
+    padding: 11px;
+    gap: 9px;
+  }
+  .deskBooking strong {
+    width: 42px;
+  }
+  .deskBooking > .badge {
+    min-width: auto;
+    width: 76px;
+    flex-shrink: 0;
+    font-size: 11px;
+  }
+  .deskBooking > svg {
+    display: none;
+  }
+  .opTools {
+    gap: 9px;
+  }
+  .opTools > label,
+  .opTools .opSearch {
+    flex: 1 1 150px;
+  }
+  .opTools .button.primary:last-child {
+    flex: 1 1 auto;
+  }
+  .opTools select {
+    min-width: 0;
+  }
+  .opForm :is(input, select, textarea),
+  .opTools :is(input, select) {
+    height: 44px;
+    font-size: 16px;
+    padding-inline: 9px;
+    max-width: 100%;
+  }
+  .opTools .opSearch input {
+    padding-left: 34px;
+  }
+  .opForm textarea {
+    height: auto;
+  }
+  .opTable,
+  .opTable table,
+  .opTable tbody {
+    display: block;
+    border: 0;
+    background: transparent;
+  }
+  .opTable thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .opTable tr {
+    display: block;
+    margin: 0 0 12px;
+    border: 1px solid var(--line);
+    background: white;
+    border-radius: 7px;
+    padding: 9px 13px;
+  }
+  .opTable td {
+    display: grid;
+    grid-template-columns: minmax(78px, 35%) minmax(0, 1fr);
+    align-items: center;
+    padding: 7px 0;
+    border: none;
+    gap: 10px;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+  }
+  .opTable td:first-child {
+    font-size: 14px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 4px;
+  }
+  .opTable td::before {
+    content: attr(data-label);
+    color: #617168;
+    font-weight: 520;
+    font-size: 12px;
+  }
+  .opTable td > div {
+    text-align: right;
+    min-width: 0;
+    max-width: none;
+  }
+  .opTable td .iconBtn {
+    margin-left: auto;
+    background: #f1f7f4;
+  }
+  .opTable td .button {
+    white-space: normal;
+  }
+  .opTable code {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+  .settingsLayout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  .opStats > div {
+    flex-basis: 140px;
+    padding: 13px 10px;
+  }
+  .opStats strong {
+    font-size: 16px;
+  }
+  .opStack {
+    gap: 12px;
+  }
+  .opFoot {
+    position: sticky;
+    bottom: 0;
+    background: white;
+    padding: 10px 0;
+    z-index: 1;
+  }
+  .opFoot .primary {
+    flex: 1;
+  }
+  .appShell .toast {
+    bottom: calc(74px + env(safe-area-inset-bottom));
+    right: 12px;
+  }
+}
+@media (max-width: 560px) {
+  .deskButtons {
+    display: grid;
+    width: 100%;
+    grid-template-columns: 40px 1.18fr 1fr;
+    gap: 6px;
+  }
+  .deskButtons .button {
+    padding: 6px;
+    gap: 5px;
+    font-size: 12px;
+  }
+  .deskRooms {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .stateBar button {
+    flex-direction: column;
+    gap: 3px;
+    justify-content: center;
+    text-align: center;
+    padding: 10px 3px;
+  }
+  .stateBar button > span {
+    height: 25px;
+    width: 28px;
+  }
+  .stateBar button > span svg {
+    width: 16px;
+  }
+  .stateBar small {
+    font-size: 11px;
+  }
+  .stateBar strong {
+    font-size: 19px;
+  }
+  .mapTools .opSearch {
+    flex: 1 1 155px;
+  }
+  .mapTools label:not(.opSearch) {
+    flex: 0 1 116px;
+  }
+  .mapTools .opSearch input,
+  .mapTools select {
+    font-size: 13px;
+  }
+  .opForm fieldset {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .appShell dialog {
+    max-height: 93dvh;
+  }
+  .appShell .modalBody {
+    padding: 15px;
+  }
+  .quickGrid .button {
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    min-height: 74px;
+    font-size: 12px;
+  }
+  .modalBody .opStats > div {
+    flex-basis: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .modalBody .opStats strong {
+    margin-top: 0;
+  }
+  .opTable td .badge {
+    max-width: 100%;
+  }
+}
+@media (max-width: 370px) {
+  .topbar .statusPill,
+  .deskButtons .button > svg {
+    display: none;
+  }
+  .tileHead span svg {
+    display: none;
+  }
+  .tileFoot svg:first-child {
+    display: none;
+  }
+  .appShell .workspace {
+    padding-inline: 10px;
+  }
+  .appShell .mobileNav button small {
+    font-size: 10px;
+  }
+  .appShell .topbar {
+    padding-inline: 6px;
+  }
+}

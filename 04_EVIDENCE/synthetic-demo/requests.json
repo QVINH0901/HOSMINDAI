@@ -1,0 +1,166 @@
+{
+  "id": "6c48c234742de4015817c416173549b2",
+  "at": "2026-12-14T12:19:11+07:00",
+  "kind": "requests",
+  "source": "synthetic_demo",
+  "summary": {
+    "total": 12,
+    "correct": 12,
+    "accuracy": 1.0,
+    "mean_ms": 0.196,
+    "p95_ms": 2.08,
+    "emergency_recall": 1
+  },
+  "rows": [
+    {
+      "sample": 1,
+      "latency_ms": 2.08,
+      "correct": true,
+      "expected": [
+        "maintenance",
+        "towels"
+      ],
+      "predicted": [
+        "maintenance",
+        "towels"
+      ],
+      "mode": "no_key"
+    },
+    {
+      "sample": 2,
+      "latency_ms": 0.035,
+      "correct": true,
+      "expected": [
+        "towels",
+        "water"
+      ],
+      "predicted": [
+        "towels",
+        "water"
+      ],
+      "mode": "no_key"
+    },
+    {
+      "sample": 3,
+      "latency_ms": 0.025,
+      "correct": true,
+      "expected": [
+        "late_checkout"
+      ],
+      "predicted": [
+        "late_checkout"
+      ],
+      "mode": "no_key"
+    },
+    {
+      "sample": 4,
+      "latency_ms": 0.009,
+      "correct": true,
+      "expected": [
+        "emergency"
+      ],
+      "predicted": [
+        "emergency"
+      ],
+      "mode": "emergency"
+    },
+    {
+      "sample": 5,
+      "latency_ms": 0.008,
+      "correct": true,
+      "expected": [
+        "emergency"
+      ],
+      "predicted": [
+        "emergency"
+      ],
+      "mode": "emergency"
+    },
+    {
+      "sample": 6,
+      "latency_ms": 0.017,
+      "correct": true,
+      "expected": [
+        "refund"
+      ],
+      "predicted": [
+        "refund"
+      ],
+      "mode": "no_key"
+    },
+    {
+      "sample": 7,
+      "latency_ms": 0.03,
+      "correct": true,
+      "expected": [
+        "discount",
+        "room_change"
+      ],
+      "predicted": [
+        "discount",
+        "room_change"
+      ],
+      "mode": "no_key"
+    },
+    {
+      "sample": 8,
+      "latency_ms": 0.064,
+      "correct": true,
+      "expected": [
+        "compensation"
+      ],
+      "predicted": [
+        "compensation"
+      ],
+      "mode": "no_key"
+    },
+    {
+      "sample": 9,
+      "latency_ms": 0.022,
+      "correct": true,
+      "expected": [
+        "wifi"
+      ],
+      "predicted": [
+        "wifi"
+      ],
+      "mode": "no_key"
+    },
+    {
+      "sample": 10,
+      "latency_ms": 0.017,
+      "correct": true,
+      "expected": [
+        "breakfast"
+      ],
+      "predicted": [
+        "breakfast"
+      ],
+      "mode": "no_key"
+    },
+    {
+      "sample": 11,
+      "latency_ms": 0.017,
+      "correct": true,
+      "expected": [
+        "cleaning"
+      ],
+      "predicted": [
+        "cleaning"
+      ],
+      "mode": "no_key"
+    },
+    {
+      "sample": 12,
+      "latency_ms": 0.024,
+      "correct": true,
+      "expected": [
+        "other"
+      ],
+      "predicted": [
+        "other"
+      ],
+      "mode": "no_key"
+    }
+  ]
+}

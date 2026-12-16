@@ -1,0 +1,14 @@
+[
+  {"text":"Phòng 302 máy lạnh kêu to, cho mình thêm 2 khăn tắm", "expected":["maintenance","towels"]},
+  {"text":"Can I have extra water and towels?", "expected":["water","towels"]},
+  {"text":"Mình muốn trả phòng muộn", "expected":["late_checkout"]},
+  {"text":"Có khói ở hành lang", "expected":["emergency"]},
+  {"text":"Please call an ambulance!", "expected":["emergency"]},
+  {"text":"Xin hoàn tiền", "expected":["refund"]},
+  {"text":"Tôi muốn đổi phòng và giảm giá", "expected":["room_change","discount"]},
+  {"text":"Bồi thường giúp tôi", "expected":["compensation"]},
+  {"text":"Could I get the wifi password?", "expected":["wifi"]},
+  {"text":"Breakfast time please", "expected":["breakfast"]},
+  {"text":"Dọn phòng giúp tôi", "expected":["cleaning"]},
+  {"text":"Xin tư vấn về đồ thất lạc", "expected":["other"]}
+]

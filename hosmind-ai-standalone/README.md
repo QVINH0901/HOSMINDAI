@@ -60,9 +60,19 @@ npm test
 
 Bộ Playwright chạy luồng nhận phòng MRZ → minibar → QR → duyệt Cấp 3 → trả phòng/in/xuất CSV, lưu sau reload, xóa ảnh tạm; CSV lỗi không nhập dở; benchmark; CRUD mobile; khóa quyền/không sửa tiền từ Agent; cảnh báo SLA và chặn CSV formula injection.
 
+Kiểm tra riêng cấu hình build cloud:
+
+```bash
+npm run test:config
+```
+
+Bộ kiểm thử cũng duyệt toàn bộ màn hình quản trị, phát hiện lỗi JavaScript/tải tài nguyên và kiểm tra biểu mẫu giữ nguyên giá 0 đồng khi mở sửa.
+
 ## Deploy Vercel
 
-Import kho GitHub, chọn Root Directory chứa file này (khi ở kho HOSMINDAI: `hosmind-ai-standalone`), preset Vite, Build `npm run build`, Output `dist`. Không khai báo biến môi trường. `vercel.json` có rewrite SPA và các header bảo mật. Production domain cần mở được trong trình duyệt chưa đăng nhập Vercel. Không tải bản sao lưu khách hoặc `.env` vào GitHub.
+Import kho GitHub, chọn Root Directory chứa file này (khi ở kho HOSMINDAI: `hosmind-ai-standalone`), preset Vite, Output `dist`; lệnh cài đặt và build do `vercel.json` quản lý. Không khai báo biến môi trường. `vercel.json` có rewrite SPA và các header bảo mật. Production domain cần mở được trong trình duyệt chưa đăng nhập Vercel. Không tải bản sao lưu khách hoặc `.env` vào GitHub.
+
+`vercel.json` dùng `node scripts/cloud-build.mjs install` và `node scripts/cloud-build.mjs build` để chạy `npm ci` từ lockfile và build. Script chuẩn hóa biến cloud `npm_config_cache_dir` cũ thành `npm_config_cache`, giữ cấu hình cache đã chỉ định nếu có, không giảm mức log hoặc bỏ qua lỗi. `allowScripts` chỉ phê duyệt `esbuild@0.28.2`; khi nâng phiên bản cần rà soát lại script tương ứng. `fsevents` là dependency theo dõi tệp chỉ dành cho macOS, có sẵn binary; không cần chạy script cài đặt và được khai báo chặn rõ ràng. Linux trên Vercel không cài dependency tùy chọn này. Không cần đổi Node.js trong dashboard để xử lý hai cảnh báo này.
 
 ## Cấu trúc
 
@@ -77,6 +87,7 @@ src/
   style.css       # Tailwind, responsive và stylesheet in
 public/           # Icon và manifest, không chứa dữ liệu khách
 tests/            # Kiểm thử tổng thể và quy tắc an toàn
+scripts/          # Khởi chạy build cloud và kiểm thử cấu hình
 evidence/         # Biên bản kiểm thử, ảnh chụp giao diện
 vercel.json
 package-lock.json

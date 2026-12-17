@@ -14,7 +14,7 @@ Ngày kiểm tra: 17/12/2026 (giờ Việt Nam).
 
 `npm run build` hoàn tất: TypeScript không báo lỗi, Vite tạo thành công bản production.
 
-Playwright: **4/4 bài kiểm thử đạt** trên bản local; bộ kiểm thử cũng đã đạt **4/4** trên tên miền production. Không xem kết quả này là số liệu thử nghiệm thực địa tại khách sạn.
+Bản bàn giao ban đầu đạt **4/4 bài kiểm thử** trên local và tên miền production. Bản rà soát ngày 17/12/2026 mở rộng thành **6 bài kiểm thử giao diện/nghiệp vụ**, đã đạt **6/6 trên local**, và thêm **4/4 kiểm thử cấu hình cloud**. Kết quả production mới nhất được lưu trong `playwright-public.json` khi chạy lại sau triển khai. Không xem kết quả này là số liệu thử nghiệm thực địa tại khách sạn.
 
 | Bài kiểm thử                     | Các điều kiện đã xác nhận                                                                                                                                                                                                                                                                                                                     |
 | -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -22,6 +22,10 @@ Playwright: **4/4 bài kiểm thử đạt** trên bản local; bộ kiểm th�
 | Booking, benchmark và phân quyền | CSV có phòng không tồn tại không ghi một phần; CSV mẫu nhập được 10 booking; chạy 50 trường hợp MRZ và 200 câu giả lập; xuất CSV; Buồng phòng không thể nhận phòng.                                                                                                                                                                           |
 | Điện thoại và quản trị           | Viewport 390 × 844; mở menu, thêm dịch vụ, tải lại vẫn còn; trang không tràn ngang.                                                                                                                                                                                                                                                           |
 | Quy tắc nghiệp vụ                | Checksum sai bị phát hiện; chặn bán quá tồn; chặn quyền tài chính; Cấp 3 không được giao trước duyệt; Agent không thay đổi phiếu thu; lọc khẩn cấp ưu tiên; SLA quá hạn chỉ chuyển cấp một lần; CSV vô hiệu hóa công thức; loại khoản thu được giữ trên hóa đơn khi đổi tên mặt hàng.                                                         |
+
+Hai bài kiểm thử mới duyệt 29 màn hình quản trị cùng sơ đồ phòng, phát hiện lỗi JavaScript/console/tài nguyên tải trang; đồng thời kiểm tra các mức giá 0 đồng vẫn giữ nguyên sau lưu, tải lại và mở sửa.
+
+Cài mới/build bằng npm 12.2.3 đã chạy không có cảnh báo cấu hình hoặc install script; `npm audit` trả về 0 lỗ hổng được ghi nhận cho lockfile tại thời điểm kiểm tra. Xem [chi tiết khắc phục Vercel](KHAC_PHUC_CANH_BAO_VERCEL.md).
 
 Ngoài kiểm thử tự động, đã thao tác trên Chrome tại production: nhận phòng 201 bằng hộ chiếu mẫu → thêm 2 chai nước → gửi “Thêm 2 khăn tắm và giảm giá 20%” → Quản lý phê duyệt việc nhạy cảm → trả phòng và xuất CSV hóa đơn. Đây là giao dịch mô phỏng trong localStorage, không phát sinh thanh toán thật.
 

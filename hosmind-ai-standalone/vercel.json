@@ -1,5 +1,6 @@
 {
-  "buildCommand": "npm run build",
+  "installCommand": "node scripts/cloud-build.mjs install",
+  "buildCommand": "node scripts/cloud-build.mjs build",
   "outputDirectory": "dist",
   "framework": "vite",
   "rewrites": [{ "source": "/((?!assets/).*)", "destination": "/index.html" }],

@@ -193,6 +193,101 @@ test("mobile navigation and management CRUD persistence", async ({ page }) => {
   );
   expect(overflow).toBe(false);
 });
+test("all management screens render without browser errors or missing assets", async ({
+  page,
+}) => {
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  page.on("console", (message) => {
+    if (message.type() === "error") errors.push(message.text());
+  });
+  page.on("response", (response) => {
+    if (response.status() >= 400)
+      errors.push(`${response.status()} ${response.url()}`);
+  });
+  page.on("requestfailed", (request) =>
+    errors.push(`${request.url()} ${request.failure()?.errorText}`),
+  );
+  await page.goto("/");
+  const screens: [string, string[]][] = [
+    ["Khách sạn", ["Thông tin cơ sở", "Lầu / Tầng & Phòng", "Nhật ký sử dụng"]],
+    [
+      "Loại phòng & Bảng giá",
+      ["Loại phòng", "Bảng giá linh hoạt", "Cài đặt & Mẫu in"],
+    ],
+    ["Dịch vụ & Kho", ["Dịch vụ / Minibar", "Nhập kho", "Dịch vụ đã bán"]],
+    ["Công nợ & Thu/Chi", ["Phiếu thu", "Phiếu chi", "Công nợ & Hóa đơn nợ"]],
+    [
+      "Doanh thu & Thống kê",
+      [
+        "Tổng quan doanh thu",
+        "Doanh thu hóa đơn",
+        "Kiểm tra tài khoản",
+        "Dọn phòng & Bảo trì",
+      ],
+    ],
+    [
+      "Khách hàng",
+      [
+        "Khách đang ở",
+        "Đặt phòng & Import CSV",
+        "Khách theo ngày",
+        "Đồ để quên",
+        "Danh bạ lưu trú",
+      ],
+    ],
+    [
+      "Nhân viên & Ca trực",
+      ["Nhân viên", "Nhóm phân quyền", "Lịch sử giao ca", "Lịch sử giao tiền"],
+    ],
+    [
+      "AI & Cổng khách",
+      [
+        "Điều phối AI & SLA",
+        "Cổng khách QR",
+        "Benchmark Dashboard",
+        "Hỗ trợ / Hướng dẫn",
+      ],
+    ],
+  ];
+  for (const [group, items] of screens)
+    for (const item of items) {
+      await navigate(page, group, item);
+      await expect(page.locator("main h1")).toHaveText(item);
+      expect(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth > innerWidth,
+        ),
+      ).toBe(false);
+    }
+  expect(errors).toEqual([]);
+});
+test("editing a room rate preserves deliberately configured zero amounts", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await navigate(page, "Loại phòng & Bảng giá", "Loại phòng");
+  const row = page.getByRole("row").filter({ hasText: "Tiêu chuẩn" });
+  await row.getByRole("button", { name: "Sửa", exact: true }).click();
+  for (const label of [
+    "Giá ngày (VND)",
+    "Giá gói 2 giờ (VND)",
+    "Giá qua đêm (VND)",
+    "Phụ thu mỗi giờ",
+  ])
+    await page.getByLabel(label, { exact: true }).fill("0");
+  await page.getByRole("button", { name: "Lưu thay đổi" }).click();
+  await page.reload();
+  await navigate(page, "Loại phòng & Bảng giá", "Loại phòng");
+  await row.getByRole("button", { name: "Sửa", exact: true }).click();
+  for (const label of [
+    "Giá ngày (VND)",
+    "Giá gói 2 giờ (VND)",
+    "Giá qua đêm (VND)",
+    "Phụ thu mỗi giờ",
+  ])
+    await expect(page.getByLabel(label, { exact: true })).toHaveValue("0");
+});
 test("domain safety: checksums, strict finance locks, stock, SLA escalation and CSV safety", () => {
   const s = D.seed();
   expect(D.parseMRZ(D.SAMPLE_MRZ).valid).toBe(true);

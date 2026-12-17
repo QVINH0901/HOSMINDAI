@@ -2,6 +2,8 @@
 
 Ứng dụng React + TypeScript + Vite + Tailwind CSS, chạy hoàn toàn trong trình duyệt. Không cần máy chủ FastAPI, tài khoản, API key hoặc cơ sở dữ liệu để trải nghiệm. Đây là một bản độc lập, không thay đổi ứng dụng Backend/PWA đã có.
 
+Bản công khai: <https://hosmind-ai.vercel.app/>. Mã nguồn nằm trong kho `QVINH0901/HOSMINDAI`, thư mục `hosmind-ai-standalone`. Xem [biên bản kiểm thử và giới hạn sử dụng](evidence/KIEM_THU_BAN_GIAO.md).
+
 ## Chạy ngay
 
 Yêu cầu Node.js 22.12+ hoặc 24 LTS và npm.
@@ -74,7 +76,8 @@ src/
   ui.tsx          # Thành phần giao diện và xuất tệp
   style.css       # Tailwind, responsive và stylesheet in
 public/           # Icon và manifest, không chứa dữ liệu khách
- tests/           # Kiểm thử tổng thể và quy tắc an toàn
+tests/            # Kiểm thử tổng thể và quy tắc an toàn
+evidence/         # Biên bản kiểm thử, ảnh chụp giao diện
 vercel.json
 package-lock.json
 ```

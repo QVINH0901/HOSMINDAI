@@ -2,7 +2,10 @@ import { test, expect, type Page } from "@playwright/test";
 import * as D from "../src/domain";
 async function navigate(page: Page, group: string, item: string) {
   const nav = page.getByRole("navigation");
-  if (item === "Sơ đồ phòng") { await nav.getByRole("button", { name: group, exact: true }).click(); return; }
+  if (item === "Sơ đồ phòng") {
+    await nav.getByRole("button", { name: group, exact: true }).click();
+    return;
+  }
   if (!(await nav.getByRole("button", { name: item, exact: true }).isVisible()))
     await nav.getByRole("button", { name: group, exact: true }).click();
   await nav.getByRole("button", { name: item, exact: true }).click();
@@ -16,7 +19,8 @@ test("MRZ → minibar → QR → approval → checkout; data persists and image 
   const external: string[] = [];
   page.on("request", (r) => {
     if (
-      /^https?:/.test(r.url()) && !r
+      /^https?:/.test(r.url()) &&
+      !r
         .url()
         .startsWith(
           new URL(process.env.TEST_BASE_URL || "http://127.0.0.1:5199").origin,
@@ -27,15 +31,13 @@ test("MRZ → minibar → QR → approval → checkout; data persists and image 
   await page.goto("/");
   await page.getByRole("button", { name: "Phòng 201", exact: true }).click();
   await page.getByRole("button", { name: "Nhận phòng + MRZ" }).click();
-  await page
-    .getByLabel("Ảnh đối chiếu")
-    .setInputFiles({
-      name: "synthetic.svg",
-      mimeType: "image/svg+xml",
-      buffer: Buffer.from(
-        '<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"><rect width="10" height="10" fill="green"/></svg>',
-      ),
-    });
+  await page.getByLabel("Ảnh đối chiếu").setInputFiles({
+    name: "synthetic.svg",
+    mimeType: "image/svg+xml",
+    buffer: Buffer.from(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"><rect width="10" height="10" fill="green"/></svg>',
+    ),
+  });
   await expect(
     page.getByAltText("Ảnh giấy tờ đối chiếu tạm thời"),
   ).toBeVisible();
@@ -111,6 +113,12 @@ test("MRZ → minibar → QR → approval → checkout; data persists and image 
   const s = await state(page);
   expect(s.rooms.find((r: D.Room) => r.code === "201").status).toBe("dirty");
   expect(s.invoices).toHaveLength(2);
+  expect(
+    s.invoices
+      .at(-1)
+      .lines.filter((l: D.BillLine) => l.kind === "service")
+      .reduce((total: number, l: D.BillLine) => total + l.total, 0),
+  ).toBe(20000);
   expect(external).toEqual([]);
   expect(JSON.stringify(s)).not.toContain("blob:");
 });
@@ -122,24 +130,20 @@ test("CSV import atomic, benchmark exports and role guard", async ({
   const before = await state(page);
   const future = D.day(Date.now() + 5 * 86400000),
     end = D.day(Date.now() + 6 * 86400000);
-  await page
-    .locator("input[type=file][accept*=csv]")
-    .setInputFiles({
-      name: "bad.csv",
-      mimeType: "text/csv",
-      buffer: Buffer.from(
-        `room,name,arrival,departure\n201,TEST,${future},${end}\n999,NO,${future},${end}`,
-      ),
-    });
+  await page.locator("input[type=file][accept*=csv]").setInputFiles({
+    name: "bad.csv",
+    mimeType: "text/csv",
+    buffer: Buffer.from(
+      `room,name,arrival,departure\n201,TEST,${future},${end}\n999,NO,${future},${end}`,
+    ),
+  });
   await expect(page.getByRole("status")).toContainText("phòng không tồn tại");
   expect((await state(page)).bookings).toHaveLength(before.bookings.length);
-  await page
-    .locator("input[type=file][accept*=csv]")
-    .setInputFiles({
-      name: "good.csv",
-      mimeType: "text/csv",
-      buffer: Buffer.from(D.bookingCSV(before)),
-    });
+  await page.locator("input[type=file][accept*=csv]").setInputFiles({
+    name: "good.csv",
+    mimeType: "text/csv",
+    buffer: Buffer.from(D.bookingCSV(before)),
+  });
   await expect(page.getByRole("status")).toContainText("Đã nhập");
   expect((await state(page)).bookings).toHaveLength(
     before.bookings.length + 10,
@@ -164,6 +168,12 @@ test("CSV import atomic, benchmark exports and role guard", async ({
 test("mobile navigation and management CRUD persistence", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
+  await expect(page.locator(".sidebar")).not.toBeInViewport();
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth > innerWidth,
+    ),
+  ).toBe(false);
   await page.getByRole("button", { name: "Mở menu" }).click();
   await navigate(page, "Dịch vụ & Kho", "Dịch vụ / Minibar");
   await page.getByRole("button", { name: "Thêm mới", exact: true }).click();
@@ -208,5 +218,18 @@ test("domain safety: checksums, strict finance locks, stock, SLA escalation and 
     { category: "emergency", text: "Có khói và xin thêm khăn" },
   ]);
   expect(D.csv([["=2+2"]])).toContain("'=2+2");
+  D.addService(s, "manager", "sample-stay", "svc0", 2);
+  s.services[0].name = "Nước suối đã đổi tên";
+  const lines = D.bill(s.stays.find((stay) => stay.id === "sample-stay")!);
+  expect(
+    lines
+      .filter((line) => line.kind === "service")
+      .reduce((total, line) => total + line.total, 0),
+  ).toBe(20000);
+  expect(
+    s.invoices[0].lines
+      .filter((line) => line.kind === "service")
+      .reduce((total, line) => total + line.total, 0),
+  ).toBe(20000);
   D.validateState(s);
 });

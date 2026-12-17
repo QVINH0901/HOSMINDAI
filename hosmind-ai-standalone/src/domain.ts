@@ -84,6 +84,7 @@ export interface Invoice {
   total: number;
 }
 export interface BillLine {
+  kind?: "room" | "service";
   name: string;
   quantity: number;
   price: number;
@@ -459,8 +460,20 @@ export function seed(): State {
     room: "201",
     created: now - 86400000,
     lines: [
-      { name: "Tiền phòng mẫu", quantity: 1, price: 500000, total: 500000 },
-      { name: "Nước suối mẫu", quantity: 2, price: 10000, total: 20000 },
+      {
+        kind: "room",
+        name: "Tiền phòng mẫu",
+        quantity: 1,
+        price: 500000,
+        total: 500000,
+      },
+      {
+        kind: "service",
+        name: "Nước suối mẫu",
+        quantity: 2,
+        price: 10000,
+        total: 20000,
+      },
     ],
     total: 520000,
   };
@@ -801,6 +814,7 @@ export function bill(stay: Stay, end = Date.now()): BillLine[] {
         ? Math.round((r[stay.mode] * r.weekend) / 100)
         : 0);
     lines.push({
+      kind: "room",
       name: `${modeNames[stay.mode]} · ${new Date(midnight + i * 86400000).toLocaleDateString("vi-VN", { timeZone: "UTC" })}`,
       quantity: 1,
       price,
@@ -817,6 +831,7 @@ export function bill(stay: Stay, end = Date.now()): BillLine[] {
   const overtime = Math.max(0, Math.ceil((end - cutoff - 900000) / 3600000));
   if (overtime)
     lines.push({
+      kind: "room",
       name: "Phụ thu quá giờ (ân hạn 15 phút)",
       quantity: overtime,
       price: r.overtime,
@@ -825,6 +840,7 @@ export function bill(stay: Stay, end = Date.now()): BillLine[] {
   return [
     ...lines,
     ...stay.sales.map((x) => ({
+      kind: "service" as const,
       name: x.name,
       quantity: x.quantity,
       price: x.price,

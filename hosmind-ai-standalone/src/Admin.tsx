@@ -873,7 +873,11 @@ export default function Admin(
         (a, i) =>
           a +
           i.lines
-            .filter((l) => !s.services.some((x) => x.name === l.name))
+            .filter((l) =>
+              l.kind
+                ? l.kind === "room"
+                : !s.services.some((x) => x.name === l.name),
+            )
             .reduce((a, x) => a + x.total, 0),
         0,
       ),
